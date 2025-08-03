@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, CandlestickChart, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -84,16 +84,20 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-full max-w-xs bg-background">
-            <div className="flex h-full flex-col">
-              <div className="mb-6 flex items-center justify-between">
+            <SheetHeader className="mb-6 flex flex-row items-center justify-between">
                 <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                   <CandlestickChart className="h-6 w-6 text-primary" />
                   <span className="font-bold text-primary">Stock Bazaar</span>
                 </Link>
-                <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
-                  <X className="h-6 w-6" />
-                </Button>
-              </div>
+                <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                 <SheetClose asChild>
+                    <Button variant="ghost" size="icon">
+                      <X className="h-6 w-6" />
+                      <span className="sr-only">Close menu</span>
+                    </Button>
+                </SheetClose>
+            </SheetHeader>
+            <div className="flex h-full flex-col">
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
                   <Link

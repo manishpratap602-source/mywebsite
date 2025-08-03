@@ -23,7 +23,7 @@ const plans = [
   },
   {
     title: 'Professional',
-    price: '20,000',
+    price: '50,000',
     currency: '₹',
     frequency: '/month',
     description: 'For active traders who need comprehensive insights.',
@@ -38,10 +38,10 @@ const plans = [
     popular: true,
   },
   {
-    title: 'Enterprise',
-    price: 'Custom',
-    currency: '',
-    frequency: '',
+    title: 'Portfolio Management',
+    price: '70,000',
+    currency: '₹',
+    frequency: '/month',
     description: 'Tailored solutions for high-net-worth individuals and institutions.',
     features: [
       'Everything in Professional',

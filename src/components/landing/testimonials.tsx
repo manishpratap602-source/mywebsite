@@ -1,0 +1,122 @@
+
+'use client';
+
+import * as React from 'react';
+import Autoplay from 'embla-carousel-autoplay';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Star } from 'lucide-react';
+
+const testimonials = [
+  {
+    name: 'Rohan Patel',
+    title: 'Active Trader',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'RP',
+    rating: 5,
+    quote:
+      "Stock Bazaar's insights are top-notch. Their AI analyzer is a game-changer for my trading strategy, helping me make profitable decisions with confidence.",
+  },
+  {
+    name: 'Priya Sharma',
+    title: 'Investor',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'PS',
+    rating: 5,
+    quote:
+      'The professional plan is worth every rupee. The dedicated relationship manager is always available to help, and the recommendations are consistently solid.',
+  },
+  {
+    name: 'Amit Singh',
+    title: 'HNI Client',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'AS',
+    rating: 5,
+    quote:
+      'As someone with a large portfolio, their management service has been invaluable. The personalized strategies and direct access to analysts are exceptional.',
+  },
+  {
+    name: 'Sunita Rao',
+    title: 'Forex Enthusiast',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'SR',
+    rating: 5,
+    quote:
+      'The forex signals are incredibly accurate. I have seen a significant improvement in my trading performance since I subscribed to their services. Highly recommended!',
+  },
+];
+
+export default function Testimonials() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true })
+  );
+
+  return (
+    <section id="testimonials" className="w-full section-padding">
+      <div className="container mx-auto max-w-7xl">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Trusted by Traders and Investors
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+            Hear what our clients have to say about their success with Stock Bazaar.
+          </p>
+        </div>
+        <div className="mt-16">
+          <Carousel
+            plugins={[plugin.current]}
+            className="w-full"
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+          >
+            <CarouselContent>
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1">
+                    <Card className="h-full shadow-lg">
+                      <CardContent className="flex flex-col items-start justify-between p-6 h-full">
+                        <div>
+                            <div className="flex items-center mb-4">
+                                {[...Array(testimonial.rating)].map((_, i) => (
+                                    <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />
+                                ))}
+                            </div>
+                            <p className="text-muted-foreground italic">
+                                &ldquo;{testimonial.quote}&rdquo;
+                            </p>
+                        </div>
+                        <div className="mt-6 flex items-center gap-4">
+                          <Avatar>
+                            <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint="person portrait" />
+                            <AvatarFallback>{testimonial.avatarFallback}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <p className="font-semibold text-card-foreground">{testimonial.name}</p>
+                            <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 fill-black dark:fill-white" />
+            <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 fill-black dark:fill-white" />
+          </Carousel>
+        </div>
+      </div>
+    </section>
+  );
+}

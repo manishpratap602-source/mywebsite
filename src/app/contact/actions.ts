@@ -14,6 +14,8 @@ export type ContactFormState = {
   };
 };
 
+export type Lead = z.infer<typeof leadGenFormSchema>;
+
 export type LeadGenFormState = {
   message: string;
   isSuccess: boolean;
@@ -24,6 +26,14 @@ export type LeadGenFormState = {
     phone?: string[];
   };
 };
+
+// In a real application, this would be a database.
+// This is a temporary in-memory store for demonstration.
+const leads: Lead[] = [];
+
+export async function getLeads(): Promise<Lead[]> {
+    return Promise.resolve(leads);
+}
 
 
 export async function submitContactForm(
@@ -93,6 +103,7 @@ export async function submitLeadGenForm(
   const { name, email, phone } = validatedFields.data;
 
   try {
+    const leadData: Lead = { name, email, phone };
     // In a real application, you would save this lead to a database
     // or send it to a CRM.
     console.log('--- New Lead Generated from Analyzer ---');
@@ -100,6 +111,9 @@ export async function submitLeadGenForm(
     console.log('Email:', email);
     console.log('Phone:', phone);
     console.log('----------------------------------------');
+
+    // Storing lead in-memory for this demo
+    leads.push(leadData);
 
     return {
       message: 'Thank you! ',

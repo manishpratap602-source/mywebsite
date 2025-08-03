@@ -53,6 +53,12 @@ export function Footer() {
                   <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Terms of Service</Link></li>
                 </ul>
               </div>
+               <div className="mt-12 md:mt-0">
+                <h3 className="text-sm font-semibold tracking-wider uppercase">Admin</h3>
+                <ul className="mt-4 space-y-2">
+                  <li><Link href="/admin" className="text-sm text-muted-foreground hover:text-primary">Admin Panel</Link></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

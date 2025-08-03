@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 const plans = [
   {
     title: 'Starter',
-    price: '30,000',
+    price: '10,000',
     currency: '₹',
-    frequency: '/quarter',
+    frequency: '/month',
     description: 'Ideal for beginners looking to get started in the market.',
     features: [
       'Weekly market newsletter',
@@ -23,9 +23,9 @@ const plans = [
   },
   {
     title: 'Professional',
-    price: '60,000',
+    price: '20,000',
     currency: '₹',
-    frequency: '/quarter',
+    frequency: '/month',
     description: 'For active traders who need comprehensive insights.',
     features: [
       'Everything in Starter',
@@ -79,6 +79,9 @@ export default function Pricing() {
                 <div className="pt-4">
                     <span className="text-4xl font-bold">{plan.currency}{plan.price}</span>
                     <span className="text-muted-foreground">{plan.frequency}</span>
+                    {plan.price !== 'Custom' && (
+                        <p className="text-xs text-muted-foreground mt-1">+18% GST applicable</p>
+                    )}
                 </div>
               </CardHeader>
               <CardContent className="flex-1">

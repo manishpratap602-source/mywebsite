@@ -21,6 +21,7 @@ export type LeadGenFormState = {
   errors?: {
     name?: string[];
     email?: string[];
+    phone?: string[];
   };
 };
 
@@ -77,6 +78,7 @@ export async function submitLeadGenForm(
   const validatedFields = leadGenFormSchema.safeParse({
     name: formData.get('name'),
     email: formData.get('email'),
+    phone: formData.get('phone'),
   });
 
   if (!validatedFields.success) {
@@ -88,7 +90,7 @@ export async function submitLeadGenForm(
     };
   }
 
-  const { name, email } = validatedFields.data;
+  const { name, email, phone } = validatedFields.data;
 
   try {
     // In a real application, you would save this lead to a database
@@ -96,6 +98,7 @@ export async function submitLeadGenForm(
     console.log('--- New Lead Generated from Analyzer ---');
     console.log('Name:', name);
     console.log('Email:', email);
+    console.log('Phone:', phone);
     console.log('----------------------------------------');
 
     return {

@@ -85,6 +85,11 @@ export function LeadGenDialog({ isOpen, onOpenChange, onFormSubmit }: LeadGenDia
             <Input id="lead-email" name="email" type="email" autoComplete="email" />
             {state.errors?.email && <p className="text-sm text-destructive">{state.errors.email[0]}</p>}
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="lead-phone">Phone number</Label>
+            <Input id="lead-phone" name="phone" type="tel" autoComplete="tel" />
+            {state.errors?.phone && <p className="text-sm text-destructive">{state.errors.phone[0]}</p>}
+          </div>
           <SubmitButton />
 
           {state.message && !state.isSuccess && (

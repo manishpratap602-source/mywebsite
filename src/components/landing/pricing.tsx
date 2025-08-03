@@ -34,7 +34,7 @@ const plans = [
       'Advanced forex signals',
       'Dedicated relationship manager',
       'Access to AI analyzer tool',
-      'Minimum investment 300,000',
+      'Minimum investment 400,000',
     ],
     cta: 'Choose Plan',
     popular: true,

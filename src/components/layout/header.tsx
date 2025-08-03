@@ -18,24 +18,26 @@ function ThemeSwitcher() {
   const [theme, setTheme] = useState('light');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    setTheme(savedTheme);
-    if (savedTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme && (savedTheme === 'dark' || savedTheme === 'light')) {
+      setTheme(savedTheme);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
     }
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
-    if (newTheme === 'dark') {
+  useEffect(() => {
+    if (theme === 'dark') {
       document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
     }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
   };
 
   return (
@@ -70,58 +72,62 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden md:flex items-center gap-2">
-          <ThemeSwitcher />
-          <Button asChild>
-            <Link href="/contact">Get a Quote</Link>
-          </Button>
-        </div>
-        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="md:hidden">
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Toggle navigation menu</span>
+        <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2">
+            <ThemeSwitcher />
+            <Button asChild>
+              <Link href="/contact">Get a Quote</Link>
             </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-full max-w-xs bg-background">
-            <SheetHeader className="mb-6 flex flex-row items-center justify-between">
-                <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                  <CandlestickChart className="h-6 w-6 text-primary" />
-                  <span className="font-bold text-primary">Stock Bazaar</span>
-                </Link>
-                <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                 <SheetClose asChild>
-                    <Button variant="ghost" size="icon">
-                      <X className="h-6 w-6" />
-                      <span className="sr-only">Close menu</span>
-                    </Button>
-                </SheetClose>
-            </SheetHeader>
-            <div className="flex h-full flex-col">
-              <nav className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-lg font-medium text-foreground transition-colors hover:text-primary"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    prefetch={false}
-                  >
-                    {link.label}
+          </div>
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-full max-w-xs bg-background">
+              <SheetHeader className="mb-6 flex flex-row items-center justify-between">
+                  <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <CandlestickChart className="h-6 w-6 text-primary" />
+                    <span className="font-bold text-primary">Stock Bazaar</span>
                   </Link>
-                ))}
-              </nav>
-              <div className="mt-auto flex items-center justify-between">
-                <Button asChild className="w-full">
-                  <Link href="/contact">Get a Quote</Link>
-                </Button>
-                 <div className="ml-4">
-                  <ThemeSwitcher />
+                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                   <SheetClose asChild>
+                      <Button variant="ghost" size="icon">
+                        <X className="h-6 w-6" />
+                        <span className="sr-only">Close menu</span>
+                      </Button>
+                  </SheetClose>
+              </SheetHeader>
+              <div className="flex h-full flex-col">
+                <nav className="flex flex-col gap-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="text-lg font-medium text-foreground transition-colors hover:text-primary"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      prefetch={false}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="mt-auto flex items-center justify-between">
+                  <div className="flex-1">
+                    <Button asChild className="w-full">
+                      <Link href="/contact">Get a Quote</Link>
+                    </Button>
+                  </div>
+                   <div className="ml-4">
+                    <ThemeSwitcher />
+                  </div>
                 </div>
               </div>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

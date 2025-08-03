@@ -65,6 +65,9 @@ export async function submitContactForm(
     console.log('Email:', email);
     console.log('Message:', message);
     console.log('-----------------------------------');
+    
+    // Add to leads array for admin panel
+    leads.push({ name, email, phone: 'From Contact Form' });
 
     return {
       message: 'Thank you! Your message has been sent successfully.',

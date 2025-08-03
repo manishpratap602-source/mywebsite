@@ -51,7 +51,7 @@ const plans = [
       'Direct line to analysts',
       'On-demand research reports',
       'Personalized strategies',
-      'Minimum investment 100,000',
+      'Minimum investment 10,00,000',
     ],
     cta: 'Contact Us',
     popular: false,

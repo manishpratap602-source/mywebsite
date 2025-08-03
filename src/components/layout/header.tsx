@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, CandlestickChart } from 'lucide-react';
+import { Menu, X, CandlestickChart, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -13,6 +13,40 @@ const navLinks = [
   { href: '#analyzer', label: 'AI Analyzer' },
   { href: '/contact', label: 'Contact' },
 ];
+
+function ThemeSwitcher() {
+  const [theme, setTheme] = useState('light');
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
+
+  return (
+    <Button variant="outline" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
+      <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  );
+}
+
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -37,6 +71,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden md:flex items-center gap-2">
+          <ThemeSwitcher />
           <Button asChild>
             <Link href="/contact">Get a Quote</Link>
           </Button>
@@ -72,10 +107,13 @@ export function Header() {
                   </Link>
                 ))}
               </nav>
-              <div className="mt-auto">
+              <div className="mt-auto flex items-center justify-between">
                 <Button asChild className="w-full">
                   <Link href="/contact">Get a Quote</Link>
                 </Button>
+                 <div className="ml-4">
+                  <ThemeSwitcher />
+                </div>
               </div>
             </div>
           </SheetContent>

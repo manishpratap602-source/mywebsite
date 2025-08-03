@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const plans = [
   {
     title: 'Starter',
-    price: '10,000',
+    price: '30,000',
     currency: '₹',
     frequency: '/month',
     description: 'Ideal for beginners looking to get started in the market.',

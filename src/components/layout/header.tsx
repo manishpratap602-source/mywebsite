@@ -19,9 +19,10 @@ function ThemeSwitcher() {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme && (savedTheme === 'dark' || savedTheme === 'light')) {
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme) {
       setTheme(savedTheme);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    } else if (systemPrefersDark) {
       setTheme('dark');
     }
   }, []);
@@ -73,11 +74,13 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <div className="hidden md:flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <ThemeSwitcher />
-            <Button asChild>
-              <Link href="/contact">Get a Quote</Link>
-            </Button>
+            <div className="hidden md:flex">
+              <Button asChild>
+                <Link href="/contact">Get a Quote</Link>
+              </Button>
+            </div>
           </div>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -87,12 +90,11 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-full max-w-xs bg-background">
-              <SheetHeader className="mb-6 flex flex-row items-center justify-between">
+               <SheetHeader className="mb-6 flex flex-row items-center justify-between">
                   <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                     <CandlestickChart className="h-6 w-6 text-primary" />
                     <span className="font-bold text-primary">Stock Bazaar</span>
                   </Link>
-                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                    <SheetClose asChild>
                       <Button variant="ghost" size="icon">
                         <X className="h-6 w-6" />
@@ -100,6 +102,7 @@ export function Header() {
                       </Button>
                   </SheetClose>
               </SheetHeader>
+              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
               <div className="flex h-full flex-col">
                 <nav className="flex flex-col gap-4">
                   {navLinks.map((link) => (
@@ -114,14 +117,11 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
-                <div className="mt-auto flex items-center justify-between">
+                <div className="mt-auto flex items-center justify-between pt-6">
                   <div className="flex-1">
                     <Button asChild className="w-full">
-                      <Link href="/contact">Get a Quote</Link>
+                      <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
                     </Button>
-                  </div>
-                   <div className="ml-4">
-                    <ThemeSwitcher />
                   </div>
                 </div>
               </div>

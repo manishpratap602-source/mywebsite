@@ -1,7 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import Autoplay from 'embla-carousel-autoplay';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -53,6 +61,9 @@ const StockItem = ({ stock, positive }: { stock: Stock, positive: boolean }) => 
 export default function TrendingStocks() {
   const [positiveStocks, setPositiveStocks] = useState(initialPositiveStocks);
   const [negativeStocks, setNegativeStocks] = useState(initialNegativeStocks);
+  const plugin = useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true })
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -83,29 +94,44 @@ export default function TrendingStocks() {
             Stay ahead with real-time insights on the most significant market movements.
           </p>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
-          <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Top Gainers</CardTitle>
-              <Badge variant="default" className="bg-green-600 hover:bg-green-700">Trending Up</Badge>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {positiveStocks.map(stock => <StockItem key={stock.symbol} stock={stock} positive={true} />)}
-              </ul>
-            </CardContent>
-          </Card>
-          <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Top Losers</CardTitle>
-              <Badge variant="destructive">Trending Down</Badge>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {negativeStocks.map(stock => <StockItem key={stock.symbol} stock={stock} positive={false} />)}
-              </ul>
-            </CardContent>
-          </Card>
+        <div className="mt-16">
+          <Carousel
+            plugins={[plugin.current]}
+            className="w-full"
+            opts={{
+              align: 'start',
+              loop: true,
+            }}
+          >
+            <CarouselContent>
+              <CarouselItem className="md:basis-1/2">
+                <Card className="shadow-lg h-full">
+                  <CardHeader>
+                    <CardTitle>Top Gainers</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {positiveStocks.map(stock => <StockItem key={stock.symbol} stock={stock} positive={true} />)}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+              <CarouselItem className="md:basis-1/2">
+                <Card className="shadow-lg h-full">
+                  <CardHeader>
+                    <CardTitle>Top Losers</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {negativeStocks.map(stock => <StockItem key={stock.symbol} stock={stock} positive={false} />)}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 fill-black dark:fill-white" />
+            <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 fill-black dark:fill-white" />
+          </Carousel>
         </div>
       </div>
     </section>

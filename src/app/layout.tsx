@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { CallToActionPopup } from '@/components/layout/call-to-action-popup';
 
 export const metadata: Metadata = {
   title: 'Stock Bazaar Insights | Expert Stock & Forex Advisory',
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body className={cn('min-h-screen bg-background font-body antialiased')}>
         <Header />
         <main className="flex-1">{children}</main>
+        <CallToActionPopup />
         <Footer />
         <Toaster />
       </body>

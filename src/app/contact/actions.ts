@@ -1,0 +1,60 @@
+'use server';
+
+import { contactFormSchema } from '@/lib/schemas';
+import { z } from 'zod';
+
+export type ContactFormState = {
+  message: string;
+  isSuccess: boolean;
+  isError: boolean;
+  errors?: {
+    name?: string[];
+    email?: string[];
+    message?: string[];
+  };
+};
+
+export async function submitContactForm(
+  prevState: ContactFormState,
+  formData: FormData
+): Promise<ContactFormState> {
+  const validatedFields = contactFormSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+    message: formData.get('message'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Please correct the errors below.',
+      isSuccess: false,
+      isError: true,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+  
+  const { name, email, message } = validatedFields.data;
+
+  try {
+    // In a real application, you would integrate with an email service
+    // or save the data to a database here.
+    console.log('--- New Contact Form Submission ---');
+    console.log('Name:', name);
+    console.log('Email:', email);
+    console.log('Message:', message);
+    console.log('-----------------------------------');
+
+    return {
+      message: 'Thank you! Your message has been sent successfully.',
+      isSuccess: true,
+      isError: false,
+    };
+  } catch (e) {
+    console.error(e);
+    return {
+      message: 'An unexpected error occurred. Please try again later.',
+      isSuccess: false,
+      isError: true,
+    };
+  }
+}

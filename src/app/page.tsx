@@ -3,12 +3,14 @@ import Services from '@/components/landing/services';
 import Pricing from '@/components/landing/pricing';
 import CandlestickAnalyzer from '@/components/landing/candlestick-analyzer';
 import Testimonials from '@/components/landing/testimonials';
+import TrendingStocks from '@/components/landing/trending-stocks';
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Services />
+      <TrendingStocks />
       <Pricing />
       <Testimonials />
       <CandlestickAnalyzer />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { getAnalysis } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Bot, Lightbulb, TrendingUp, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { LeadGenDialog } from './lead-gen-dialog';
+import type { AnalyzerState } from '@/app/actions';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -30,18 +32,27 @@ function SubmitButton() {
 }
 
 export default function CandlestickAnalyzer() {
-  const initialState = { data: undefined, error: undefined, fieldErrors: undefined };
+  const initialState: AnalyzerState = { data: undefined, error: undefined, fieldErrors: undefined };
   const [state, formAction] = useActionState(getAnalysis, initialState);
   const formRef = useRef<HTMLFormElement>(null);
-  
+  const [isLeadGenOpen, setIsLeadGenOpen] = useState(false);
+  const [analysisData, setAnalysisData] = useState<AnalyzerState['data']>(undefined);
+
   useEffect(() => {
     if (state?.data) {
+        setAnalysisData(state.data);
+        setIsLeadGenOpen(true);
         formRef.current?.reset();
     }
   }, [state]);
 
+  const handleLeadGenClose = () => {
+    setIsLeadGenOpen(false);
+  }
+
   return (
     <section id="analyzer" className="w-full bg-secondary section-padding">
+        <LeadGenDialog isOpen={isLeadGenOpen} onOpenChange={setIsLeadGenOpen} onFormSubmit={handleLeadGenClose}/>
       <div className="container mx-auto max-w-7xl">
         <div className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
@@ -100,19 +111,19 @@ export default function CandlestickAnalyzer() {
                 <CardDescription>Results from our AI analysis will appear here.</CardDescription>
               </CardHeader>
               <CardContent>
-                {state?.data ? (
+                {analysisData && !isLeadGenOpen ? (
                     <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
                         <AccordionItem value="item-1">
                             <AccordionTrigger className="font-semibold"><Lightbulb className="mr-2 h-5 w-5 text-primary"/>Pattern Analysis</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground">{state.data.analysis}</AccordionContent>
+                            <AccordionContent className="text-muted-foreground">{analysisData.analysis}</AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-2">
                             <AccordionTrigger className="font-semibold"><TrendingUp className="mr-2 h-5 w-5 text-primary"/>Potential Trading Strategies</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground">{state.data.potentialTradingStrategies}</AccordionContent>
+                            <AccordionContent className="text-muted-foreground">{analysisData.potentialTradingStrategies}</AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="item-3">
                             <AccordionTrigger className="font-semibold"><Bot className="mr-2 h-5 w-5 text-primary"/>Predicted Market Trends</AccordionTrigger>
-                            <AccordionContent className="text-muted-foreground">{state.data.marketTrends}</AccordionContent>
+                            <AccordionContent className="text-muted-foreground">{analysisData.marketTrends}</AccordionContent>
                         </AccordionItem>
                     </Accordion>
                 ) : (

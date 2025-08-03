@@ -1,6 +1,6 @@
 'use server';
 
-import { contactFormSchema } from '@/lib/schemas';
+import { contactFormSchema, leadGenFormSchema } from '@/lib/schemas';
 import { z } from 'zod';
 
 export type ContactFormState = {
@@ -13,6 +13,17 @@ export type ContactFormState = {
     message?: string[];
   };
 };
+
+export type LeadGenFormState = {
+  message: string;
+  isSuccess: boolean;
+  isError: boolean;
+  errors?: {
+    name?: string[];
+    email?: string[];
+  };
+};
+
 
 export async function submitContactForm(
   prevState: ContactFormState,
@@ -46,6 +57,49 @@ export async function submitContactForm(
 
     return {
       message: 'Thank you! Your message has been sent successfully.',
+      isSuccess: true,
+      isError: false,
+    };
+  } catch (e) {
+    console.error(e);
+    return {
+      message: 'An unexpected error occurred. Please try again later.',
+      isSuccess: false,
+      isError: true,
+    };
+  }
+}
+
+export async function submitLeadGenForm(
+  prevState: LeadGenFormState,
+  formData: FormData
+): Promise<LeadGenFormState> {
+  const validatedFields = leadGenFormSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Please correct the errors below.',
+      isSuccess: false,
+      isError: true,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  const { name, email } = validatedFields.data;
+
+  try {
+    // In a real application, you would save this lead to a database
+    // or send it to a CRM.
+    console.log('--- New Lead Generated from Analyzer ---');
+    console.log('Name:', name);
+    console.log('Email:', email);
+    console.log('----------------------------------------');
+
+    return {
+      message: 'Thank you! ',
       isSuccess: true,
       isError: false,
     };

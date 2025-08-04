@@ -14,14 +14,14 @@ import {
 
 const trades = [
   {
-    asset: 'NIFTYBEES',
-    type: 'Equity Analysis',
-    entry: 245.5,
-    target: 265.0,
-    stopLoss: 238.0,
-    riskRewardRatio: '1:2.6',
+    asset: 'Bitcoin / U.S. Dollar',
+    type: 'Crypto Analysis',
+    entry: 119551.41,
+    target: 117957.25,
+    stopLoss: 119600.00,
+    riskRewardRatio: '1:3.2',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'stock chart',
+    dataAiHint: 'crypto chart',
   },
   {
     asset: 'EUR/USD',
@@ -34,14 +34,14 @@ const trades = [
     dataAiHint: 'forex chart',
   },
   {
-    asset: 'GOLD',
-    type: 'Commodity Analysis',
-    entry: 2350.0,
-    target: 2400.0,
-    stopLoss: 2325.0,
-    riskRewardRatio: '1:2.0',
+    asset: 'NIFTYBEES',
+    type: 'Equity Analysis',
+    entry: 245.5,
+    target: 265.0,
+    stopLoss: 238.0,
+    riskRewardRatio: '1:2.6',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'commodity chart',
+    dataAiHint: 'stock chart',
   },
 ];
 
@@ -83,8 +83,8 @@ export default function RiskRewardShowcase() {
         >
           <CarouselContent>
             {trades.map((trade, index) => {
-              const potentialProfit = trade.target - trade.entry;
-              const potentialLoss = trade.entry - trade.stopLoss;
+              const potentialProfit = Math.abs(trade.target - trade.entry);
+              const potentialLoss = Math.abs(trade.entry - trade.stopLoss);
 
               return (
                 <CarouselItem key={index}>
@@ -111,18 +111,18 @@ export default function RiskRewardShowcase() {
                                     <Metric
                                         icon={<TrendingUp className="h-5 w-5 text-green-500" />}
                                         label="Entry Price"
-                                        value={trade.type === 'Forex' ? trade.entry.toFixed(4) : `₹${trade.entry.toFixed(2)}`}
+                                        value={trade.type === 'Forex' ? trade.entry.toFixed(4) : `$${trade.entry.toFixed(2)}`}
                                         />
                                     <Metric
                                         icon={<Target className="h-5 w-5 text-green-500" />}
                                         label="Profit Target"
-                                        value={trade.type === 'Forex' ? trade.target.toFixed(4) : `₹${trade.target.toFixed(2)}`}
+                                        value={trade.type === 'Forex' ? trade.target.toFixed(4) : `$${trade.target.toFixed(2)}`}
                                         colorClass="text-green-600 dark:text-green-400"
                                     />
                                     <Metric
                                         icon={<ShieldOff className="h-5 w-5 text-red-500" />}
                                         label="Stop-Loss"
-                                        value={trade.type === 'Forex' ? trade.stopLoss.toFixed(4) : `₹${trade.stopLoss.toFixed(2)}`}
+                                        value={trade.type === 'Forex' ? trade.stopLoss.toFixed(4) : `$${trade.stopLoss.toFixed(2)}`}
                                         colorClass="text-red-600 dark:text-red-400"
                                     />
                                     </div>
@@ -179,4 +179,5 @@ export default function RiskRewardShowcase() {
 // .backface-hidden {
 //   backface-visibility: hidden;
 // }
+
 

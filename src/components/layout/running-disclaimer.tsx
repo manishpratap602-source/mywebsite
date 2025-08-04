@@ -3,7 +3,7 @@
 import React from 'react';
 
 const DisclaimerText = () => (
-  <p className="text-sm text-muted-foreground px-4">
+  <p className="text-sm text-destructive px-4">
     <strong>Disclaimer:</strong> Investment in the stock market is subject to market risks. Read all scheme related documents carefully before investing. Past performance is not indicative of future returns. Stock Bazaar is not a SEBI registered advisor.
   </p>
 );

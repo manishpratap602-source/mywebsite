@@ -69,7 +69,7 @@ const testimonials = [
     quote:
       'The forex signals are incredibly accurate. I have seen a significant improvement in my trading performance since I subscribed to their services. Highly recommended!',
   },
-  {
+    {
     name: 'Rajesh Gupta',
     title: 'Options Trader',
     avatar: 'https://placehold.co/100x100.png',
@@ -87,7 +87,7 @@ const testimonials = [
     quote:
       'The Starter plan was the perfect entry point for me. The weekly newsletter is easy to understand and has given me the confidence to start investing.',
   },
-  {
+    {
     name: 'Anjali Gupta',
     title: 'Derivatives Trader',
     avatar: 'https://placehold.co/100x100.png',

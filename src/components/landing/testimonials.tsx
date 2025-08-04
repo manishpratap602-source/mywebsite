@@ -34,6 +34,15 @@ const testimonials = [
       'The professional plan is worth every rupee. The dedicated relationship manager is always available to help, and the recommendations are consistently solid.',
   },
   {
+    name: 'Vikram Kumar',
+    title: 'Swing Trader',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'VK',
+    rating: 5,
+    quote:
+      "The analysis provided is exceptional. I've been able to set realistic profit targets with a clear 1:3 risk-to-reward ratio on most of my trades. It's transformed my trading discipline.",
+  },
+  {
     name: 'Amit Singh',
     title: 'HNI Client',
     avatar: 'https://placehold.co/100x100.png',
@@ -43,6 +52,15 @@ const testimonials = [
       'As someone with a large portfolio, their management service has been invaluable. The personalized strategies and direct access to analysts are exceptional.',
   },
   {
+    name: 'Neha Desai',
+    title: 'Positional Investor',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'ND',
+    rating: 5,
+    quote:
+      "Their long-term stock picks are backed by solid research. What I appreciate most is the clearly defined stop-loss and profit targets, which helps in managing risk effectively.",
+  },
+  {
     name: 'Sunita Rao',
     title: 'Forex Enthusiast',
     avatar: 'https://placehold.co/100x100.png',
@@ -50,6 +68,15 @@ const testimonials = [
     rating: 5,
     quote:
       'The forex signals are incredibly accurate. I have seen a significant improvement in my trading performance since I subscribed to their services. Highly recommended!',
+  },
+  {
+    name: 'Rajesh Gupta',
+    title: 'Options Trader',
+    avatar: 'https://placehold.co/100x100.png',
+    avatarFallback: 'RG',
+    rating: 5,
+    quote:
+      'As an options trader, risk management is everything. The strategies from Stock Bazaar always come with a great risk-to-reward setup, which has helped protect my capital.',
   },
   {
     name: 'Karan Verma',
